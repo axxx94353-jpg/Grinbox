@@ -1,0 +1,321 @@
+/* Общие стили для всего сайта */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    background-color: #f0fdf4; /* Светло-зеленый фон */
+    color: #1b4332; /* Темно-зеленый текст */
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+header {
+    background-color: #2d6a4f; /* Темно-зеленый хедер */
+    color: white;
+    padding: 1rem 0;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2.5rem;
+    letter-spacing: 1px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+nav {
+    margin-top: 10px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 0.7rem 1.2rem;
+    margin: 0 5px;
+    border-radius: 20px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    font-weight: 500;
+}
+
+nav a:hover,
+nav a.active {
+    background-color: #40916c; /* Светлее при наведении/активной */
+    transform: translateY(-2px);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+/* Секция Hero для главной страницы */
+.hero {
+    background: linear-gradient(rgba(45, 106, 79, 0.7), rgba(45, 106, 79, 0.7)), url('https://via.placeholder.com/1500x500/1b4332/95d5b2?text=Эко+Фон') no-repeat center center/cover;
+    color: white;
+    text-align: center;
+    padding: 80px 20px;
+    margin-bottom: 2rem;
+    box-shadow: inset 0 -5px 10px rgba(0, 0, 0, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero h2 {
+    font-size: 3.2rem;
+    margin-bottom: 15px;
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.5);
+}
+
+.hero p {
+    font-size: 1.3rem;
+    margin-bottom: 30px;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.btn {
+    display: inline-block;
+    background-color: #74c69d; /* Светло-зеленая кнопка */
+    color: #1b4332;
+    padding: 12px 28px;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+    border: 2px solid #74c69d;
+}
+
+.btn:hover {
+    background-color: #52b788; /* Темнее при наведении */
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
+}
+
+/* Основной контент */
+.content {
+    flex-grow: 1; /* Чтобы контент занимал все доступное пространство */
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.content h2, .content h3 {
+    color: #2d6a4f;
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    position: relative;
+    display: inline-block;
+    padding-bottom: 5px;
+}
+
+.content h2::after, .content h3::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 0;
+    width: 60px;
+    height: 3px;
+    background-color: #74c69d;
+    border-radius: 2px;
+}
+
+/* Галерея преимуществ */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 2rem;
+}
+
+.gallery-item {
+    background-color: white;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    text-align: center;
+}
+
+.gallery-item img {
+    max-width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.gallery-item h4 {
+    color: #2d6a4f;
+    font-size: 1.4rem;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+/* Карточки товаров (особые стили) */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 2rem;
+}
+
+.card {
+    background-color: white;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    transition: transform 0.4s ease, box-shadow 0.4s ease, background-color 0.3s ease;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    perspective: 1000px;
+}
+
+/* Эффекты: Наклон карточек */
+.card:nth-child(even) {
+    transform: rotateZ(1.5deg); /* Небольшой наклон для четных */
+}
+.card:nth-child(odd) {
+    transform: rotateZ(-1.5deg); /* Небольшой наклон для нечетных */
+}
+
+/* Эффекты: Подъем и выпрямление при наведении */
+.card:hover {
+    transform: translateY(-10px) rotateZ(0deg) scale(1.03); 
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25);
+    background-color: #e6ffe6; 
+    z-index: 10;
+}
+
+.card img {
+    max-width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.card:hover img {
+    transform: scale(1.05); /* Легкое увеличение изображения */
+}
+
+.card h4 {
+    color: #2d6a4f;
+    font-size: 1.4rem;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.card p {
+    font-size: 1rem;
+    color: #386641;
+    margin-bottom: 15px;
+}
+
+.card .price {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #1b4332;
+    margin-top: 10px;
+    display: block;
+}
+
+.card .btn {
+    margin-top: 15px;
+    font-size: 0.95rem;
+    padding: 10px 20px;
+}
+
+/* Стили для формы контактов */
+.contact-form {
+    max-width: 500px;
+    margin: 30px auto;
+    background-color: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    text-align: left;
+}
+
+.contact-form label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #2d6a4f;
+}
+
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form textarea {
+    width: calc(100% - 20px);
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #74c69d;
+    border-radius: 8px;
+    font-size: 1rem;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.contact-form button {
+    background-color: #2d6a4f;
+    color: white;
+    padding: 14px 25px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    font-weight: bold;
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+    width: auto;
+}
+
+.contact-form button:hover {
+    background-color: #40916c;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+
+footer {
+    background-color: #1b4332; 
+    color: white;
+    text-align: center;
+    padding: 1.5rem 0;
+    margin-top: auto; 
+    box-shadow: 0 -4px 8px rgba(0, 0, 0, 0.2);
+}
+
+footer p {
+    margin: 0;
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .card:nth-child(even),
+    .card:nth-child(odd) {
+        transform: none; /* Убрать наклон на мобильных */
+    }
+    .card:hover {
+        transform: translateY(-5px) scale(1.02);
+    }
+    .cards {
+        grid-template-columns: 1fr; 
+    }
+    .hero h2 {
+        font-size: 2.5rem;
+    }
+}
+@media (max-width: 480px) {
+    nav a {
+        display: block;
+        margin: 5px auto;
+        max-width: 200px;
+    }
+}
